@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glorious Marriage Garden — Luxury Wedding Venue</title>
+<meta name="description" content="Glorious Marriage Garden — an ultra-premium wedding venue where every celebration becomes timeless. Grand lawns, royal banquet halls, and bespoke wedding experiences.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0a08;
+    --ink-2:#131310;
+    --ink-3:#1a1a15;
+    --ivory:#f7f2e6;
+    --ivory-dim:#cfc9b8;
+    --gold:#c9a35a;
+    --gold-light:#e8cf9c;
+    --gold-deep:#9c7a3c;
+    --green:#0e261c;
+    --green-light:#1d4433;
+    --green-glow:#3f7a5b;
+    --line:rgba(201,163,90,0.28);
+    --glass:rgba(247,242,230,0.06);
+    --glass-brd:rgba(247,242,230,0.14);
+    --ease:cubic-bezier(.16,.84,.44,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--ivory);
+    font-family:'Manrope',sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:var(--ink);}
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.01em;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .container{max-width:1240px;margin:0 auto;padding:0 32px;}
+  @media(max-width:640px){.container{padding:0 20px;}}
+
+  /* ---------- utility motifs ---------- */
+  .eyebrow{
+    display:flex;align-items:center;gap:14px;
+    font-size:12px;letter-spacing:0.32em;text-transform:uppercase;
+    color:var(--gold-light);font-weight:600;margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:'';width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .eyebrow .diya{
+    width:5px;height:5px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 8px 2px rgba(201,163,90,0.6);
+  }
+  .section-title{
+    font-size:clamp(32px,4.4vw,56px);
+    font-weight:400;
+    color:var(--ivory);
+    letter-spacing:-0.01em;
+  }
+  .section-title em{font-style:italic;color:var(--gold-light);font-weight:400;}
+  .section-sub{
+    font-size:16px;color:var(--ivory-dim);max-width:520px;margin-top:18px;font-weight:300;
+  }
+  .divider-arch{display:flex;justify-content:center;margin:0 auto;opacity:.55;}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  .reveal-scale{opacity:0;transform:scale(.96);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);}
+  .reveal-scale.in{opacity:1;transform:scale(1);}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:16px 34px;border-radius:2px;font-family:'Manrope',sans-serif;
+    font-size:13px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;
+    cursor:pointer;border:1px solid transparent;transition:all .5s var(--ease);white-space:nowrap;
+  }
+  .btn-gold{
+    background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-deep));
+    color:#1a1408;
+  }
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(201,163,90,0.55);}
+  .btn-ghost{
+    background:transparent;border:1px solid rgba(247,242,230,0.35);color:var(--ivory);
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-light);background:rgba(201,163,90,0.06);}
+  .btn-whatsapp{background:#25D366;color:#08210f;}
+  .btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 14px 30px -8px rgba(37,211,102,0.55);}
+
+  /* ---------- top badge ---------- */
+  .concept-badge{
+    position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:200;
+    display:flex;align-items:center;gap:8px;
+    background:rgba(10,10,8,0.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--line);padding:8px 18px;border-radius:100px;
+    font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-light);font-weight:600;
+  }
+  .concept-badge svg{width:11px;height:11px;}
+  @media(max-width:640px){.concept-badge{font-size:9px;padding:7px 14px;top:12px;}}
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:150;
+    padding:26px 0 20px;transition:all .5s var(--ease);
+  }
+  header.scrolled{
+    background:rgba(10,10,8,0.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .nav-row{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Fraunces',serif;font-size:20px;letter-spacing:0.02em;display:flex;flex-direction:column;line-height:1.1;}
+  .logo b{font-weight:500;color:var(--ivory);}
+  .logo span{font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:var(--gold);margin-top:4px;font-family:'Manrope',sans-serif;font-weight:600;}
+  .nav-links{display:flex;gap:38px;align-items:center;}
+  .nav-links a{font-size:12.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ivory-dim);font-weight:600;transition:color .3s;position:relative;}
+  .nav-links a:hover{color:var(--gold-light);}
+  .nav-cta{display:flex;gap:14px;align-items:center;}
+  .btn-sm{padding:12px 24px;font-size:11.5px;}
+  .burger{display:none;width:26px;height:18px;position:relative;cursor:pointer;z-index:210;}
+  .burger span{position:absolute;left:0;width:100%;height:1px;background:var(--ivory);transition:all .35s var(--ease);}
+  .burger span:nth-child(1){top:0;}
+  .burger span:nth-child(2){top:8px;}
+  .burger span:nth-child(3){top:16px;}
+  .burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+  @media(max-width:940px){
+    .nav-links{display:none;}
+    .nav-cta .btn-ghost{display:none;}
+    .burger{display:block;}
+  }
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--ink);z-index:190;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;
+    opacity:0;pointer-events:none;transition:opacity .5s var(--ease);
+  }
+  .mobile-menu.open{opacity:1;pointer-events:all;}
+  .mobile-menu a{font-family:'Fraunces',serif;font-size:28px;color:var(--ivory);}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;overflow:hidden;
+    padding:120px 24px 60px;
+  }
+  .hero-bg{
+    position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 18%, rgba(63,122,91,0.35), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 15% 85%, rgba(201,163,90,0.14), transparent 65%),
+      radial-gradient(ellipse 60% 40% at 85% 80%, rgba(201,163,90,0.10), transparent 65%),
+      linear-gradient(180deg, #08100c 0%, #0c1712 35%, #0a0a08 100%);
+  }
+  .hero-lights{position:absolute;inset:0;z-index:1;opacity:.5;}
+  .hero-lights span{
+    position:absolute;width:2px;height:2px;border-radius:50%;background:var(--gold-light);
+    box-shadow:0 0 6px 2px rgba(232,207,156,0.7);
+    animation:twinkle 4s ease-in-out infinite;
+  }
+  @keyframes twinkle{0%,100%{opacity:.25;}50%{opacity:1;}}
+  .hero-vignette{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 80% 70% at 50% 45%, transparent 40%, rgba(10,10,8,0.75) 100%);}
+  .hero-content{position:relative;z-index:5;max-width:900px;display:flex;flex-direction:column;align-items:center;}
+  .hero-arch{width:min(560px,86vw);margin-bottom:6px;opacity:0;animation:archIn 1.6s .3s var(--ease) forwards;}
+  @keyframes archIn{from{opacity:0;transform:translateY(20px) scale(.96);}to{opacity:1;transform:translateY(0) scale(1);}}
+  .hero h1{
+    font-size:clamp(38px,6.4vw,88px);font-weight:400;line-height:1.06;color:var(--ivory);
+    margin-top:-6.5vw;letter-spacing:-0.01em;
+    opacity:0;animation:riseIn 1.4s .6s var(--ease) forwards;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-light);font-weight:400;}
+  @keyframes riseIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+  .hero p{
+    margin-top:24px;font-size:clamp(15px,1.6vw,18px);color:var(--ivory-dim);max-width:520px;font-weight:300;
+    opacity:0;animation:riseIn 1.4s .9s var(--ease) forwards;
+  }
+  .hero-ctas{display:flex;gap:18px;margin-top:44px;flex-wrap:wrap;justify-content:center;
+    opacity:0;animation:riseIn 1.4s 1.15s var(--ease) forwards;}
+  .hero-meta{
+    margin-top:64px;display:flex;gap:48px;flex-wrap:wrap;justify-content:center;
+    opacity:0;animation:riseIn 1.4s 1.4s var(--ease) forwards;
+  }
+  .hero-meta div{text-align:center;}
+  .hero-meta b{display:block;font-family:'Fraunces',serif;font-size:26px;color:var(--gold-light);font-weight:400;}
+  .hero-meta span{font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ivory-dim);}
+  .scroll-cue{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:5;
+    display:flex;flex-direction:column;align-items:center;gap:10px;opacity:.7;
+  }
+  .scroll-cue .line{width:1px;height:38px;background:linear-gradient(180deg,var(--gold),transparent);position:relative;overflow:hidden;}
+  .scroll-cue .line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--gold-light);animation:scrollDown 2.2s ease-in-out infinite;}
+  @keyframes scrollDown{0%{top:-100%;}60%{top:100%;}100%{top:100%;}}
+  .scroll-cue span{font-size:9px;letter-spacing:0.24em;text-transform:uppercase;color:var(--ivory-dim);}
+
+  /* ---------- generic photo placeholder ---------- */
+  .ph{
+    position:relative;overflow:hidden;background:
+      linear-gradient(135deg, var(--green) 0%, #0d1e17 45%, #14100a 100%);
+  }
+  .ph::before{
+    content:'';position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(201,163,90,0.16), transparent 40%),
+      radial-gradient(circle at 80% 75%, rgba(201,163,90,0.12), transparent 45%),
+      repeating-linear-gradient(115deg, rgba(247,242,230,0.02) 0 2px, transparent 2px 26px);
+  }
+  .ph .ph-label{
+    position:absolute;left:20px;bottom:18px;z-index:3;
+    font-family:'Fraunces',serif;font-style:italic;font-size:15px;color:var(--gold-light);
+    display:flex;align-items:center;gap:8px;
+  }
+  .ph .ph-tag{
+    position:absolute;top:18px;right:20px;z-index:3;font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+    color:rgba(247,242,230,0.45);border:1px solid rgba(247,242,230,0.2);padding:5px 10px;border-radius:100px;
+  }
+  .ph .ph-icon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;opacity:.16;}
+  .ph .ph-icon svg{width:34%;height:34%;}
+
+  /* ---------- gallery ---------- */
+  .gallery-section{padding:150px 0 120px;background:var(--ink);}
+  .gallery-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:56px;}
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:110px;gap:14px;
+  }
+  .g-item{grid-column:span 3;grid-row:span 3;border-radius:3px;cursor:pointer;}
+  .g-item.tall{grid-row:span 4;}
+  .g-item.wide{grid-column:span 4;}
+  .g-item.small{grid-column:span 2;grid-row:span 2;}
+  @media(max-width:900px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;}
+    .g-item,.g-item.wide,.g-item.small{grid-column:span 1;grid-row:span 2;}
+  }
+  .g-card{position:relative;width:100%;height:100%;overflow:hidden;border-radius:3px;border:1px solid var(--line);}
+  .g-card .ph{position:absolute;inset:0;transition:transform 1.1s var(--ease);}
+  .g-card:hover .ph{transform:scale(1.08);}
+  .g-card::after{
+    content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,0.75) 100%);
+    z-index:2;opacity:.7;transition:opacity .5s var(--ease);
+  }
+  .g-card:hover::after{opacity:.9;}
+  .g-shine{position:absolute;inset:0;z-index:4;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,0.16) 48%,transparent 66%);
+    transform:translateX(-120%);transition:transform 1s var(--ease);pointer-events:none;}
+  .g-card:hover .g-shine{transform:translateX(120%);}
+
+  /* ---------- packages ---------- */
+  .packages-section{padding:120px 0;background:linear-gradient(180deg,var(--ink) 0%, var(--green) 100%);position:relative;}
+  .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px;}
+  @media(max-width:900px){.pkg-grid{grid-template-columns:1fr;}}
+  .pkg-card{
+    position:relative;padding:44px 34px 38px;border-radius:6px;
+    background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    transition:transform .6s var(--ease), border-color .6s var(--ease);
+    display:flex;flex-direction:column;
+  }
+  .pkg-card:hover{transform:translateY(-10px);border-color:rgba(201,163,90,0.45);}
+  .pkg-card.featured{
+    background:linear-gradient(180deg,rgba(201,163,90,0.14),rgba(201,163,90,0.03));
+    border-color:rgba(201,163,90,0.5);
+    transform:translateY(-14px);
+  }
+  .pkg-card.featured:hover{transform:translateY(-22px);}
+  .pkg-badge{position:absolute;top:-13px;left:34px;background:var(--gold);color:#1a1408;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:100px;}
+  .pkg-name{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:14px;font-weight:600;}
+  .pkg-title{font-size:30px;margin-bottom:6px;}
+  .pkg-price{font-size:15px;color:var(--ivory-dim);margin-bottom:26px;font-weight:300;}
+  .pkg-price b{color:var(--ivory);font-weight:500;font-family:'Fraunces',serif;font-size:20px;}
+  .pkg-list{list-style:none;display:flex;flex-direction:column;gap:13px;margin-bottom:34px;flex:1;}
+  .pkg-list li{font-size:14px;color:var(--ivory-dim);display:flex;gap:10px;align-items:flex-start;font-weight:300;}
+  .pkg-list li svg{flex-shrink:0;width:14px;height:14px;margin-top:3px;color:var(--gold);}
+  .pkg-card .btn{width:100%;}
+
+  /* ---------- indoor/outdoor showcase ---------- */
+  .showcase-section{padding:130px 0;background:var(--ink);}
+  .toggle-row{display:flex;gap:0;margin:44px 0 46px;border:1px solid var(--line);width:fit-content;border-radius:100px;overflow:hidden;}
+  .toggle-btn{padding:13px 30px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;cursor:pointer;color:var(--ivory-dim);transition:all .4s var(--ease);}
+  .toggle-btn.active{background:var(--gold);color:#1a1408;}
+  .showcase-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;}
+  @media(max-width:900px){.showcase-grid{grid-template-columns:1fr;gap:40px;}}
+  .showcase-visual{position:relative;height:460px;border-radius:6px;overflow:hidden;border:1px solid var(--line);}
+  .showcase-visual .ph{position:absolute;inset:0;}
+  .showcase-float{
+    position:absolute;bottom:-26px;right:-26px;width:190px;padding:20px;border-radius:6px;
+    background:rgba(10,10,8,0.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:1px solid var(--line);animation:floaty 5s ease-in-out infinite;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+  .showcase-float b{display:block;font-family:'Fraunces',serif;font-size:24px;color:var(--gold-light);}
+  .showcase-float span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory-dim);}
+  .showcase-text h3{font-size:clamp(26px,3vw,38px);margin-bottom:18px;}
+  .showcase-text p{color:var(--ivory-dim);font-weight:300;margin-bottom:28px;max-width:440px;}
+  .showcase-feats{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .showcase-feats div{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ivory-dim);}
+  .showcase-feats svg{width:15px;height:15px;color:var(--gold);flex-shrink:0;}
+  .sc-pane{display:none;}
+  .sc-pane.active{display:grid;grid-template-columns:1.1fr 0.9fr;gap:50px;align-items:center;}
+  @media(max-width:900px){.sc-pane.active{grid-template-columns:1fr;}}
+
+  /* ---------- amenities ---------- */
+  .amenities-section{padding:130px 0;background:linear-gradient(180deg,var(--ink) 0%, var(--green) 55%, var(--ink) 100%);}
+  .amenities-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:60px;background:var(--line);border:1px solid var(--line);}
+  @media(max-width:900px){.amenities-grid{grid-template-columns:repeat(2,1fr);}}
+  .amenity{
+    background:var(--ink);padding:44px 28px;display:flex;flex-direction:column;gap:18px;
+    transition:background .5s var(--ease);
+  }
+  .amenity:hover{background:var(--ink-3);}
+  .amenity svg{width:30px;height:30px;color:var(--gold-light);}
+  .amenity h4{font-size:17px;font-weight:500;font-family:'Manrope',sans-serif;}
+  .amenity p{font-size:13px;color:var(--ivory-dim);font-weight:300;}
+
+  /* ---------- enquiry ---------- */
+  .enquiry-section{padding:130px 0;position:relative;}
+  .enquiry-panel{
+    position:relative;border-radius:10px;padding:70px 50px;text-align:center;overflow:hidden;
+    background:var(--glass);border:1px solid var(--glass-brd);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  }
+  .enquiry-panel::before{
+    content:'';position:absolute;inset:0;z-index:0;
+    background:radial-gradient(ellipse 60% 80% at 50% 0%, rgba(201,163,90,0.14), transparent 70%);
+  }
+  .enquiry-panel > *{position:relative;z-index:1;}
+  .enquiry-panel h2{font-size:clamp(28px,4vw,44px);margin-bottom:16px;}
+  .enquiry-panel p{color:var(--ivory-dim);max-width:480px;margin:0 auto 40px;font-weight:300;}
+  .enquiry-ctas{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;}
+  .enquiry-ctas .btn{min-width:210px;}
+  .btn-call{background:transparent;border:1px solid rgba(247,242,230,0.35);color:var(--ivory);}
+  .btn-call:hover{border-color:var(--gold);color:var(--gold-light);}
+
+  /* ---------- map ---------- */
+  .map-section{padding:0 0 130px;}
+  .map-frame{
+    height:440px;border-radius:8px;overflow:hidden;border:1px solid var(--line);position:relative;
+  }
+  .map-frame iframe{width:100%;height:100%;border:0;filter:grayscale(0.4) contrast(1.05) brightness(0.9);}
+  .map-overlay{
+    position:absolute;top:24px;left:24px;background:rgba(10,10,8,0.75);backdrop-filter:blur(14px);
+    border:1px solid var(--line);padding:18px 22px;border-radius:6px;max-width:260px;
+  }
+  .map-overlay b{font-family:'Fraunces',serif;font-size:17px;display:block;margin-bottom:6px;color:var(--gold-light);}
+  .map-overlay span{font-size:12.5px;color:var(--ivory-dim);font-weight:300;line-height:1.6;}
+
+  /* ---------- testimonials ---------- */
+  .testi-section{padding:130px 0;background:var(--green);position:relative;overflow:hidden;}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:60px;}
+  @media(max-width:900px){.testi-grid{grid-template-columns:1fr;}}
+  .testi-card{
+    padding:36px 30px;border-radius:6px;background:rgba(10,10,8,0.35);border:1px solid var(--line);
+    transition:transform .6s var(--ease);
+  }
+  .testi-card:hover{transform:translateY(-8px);}
+  .stars{display:flex;gap:4px;margin-bottom:20px;}
+  .stars svg{width:14px;height:14px;color:var(--gold);}
+  .testi-card p{font-size:15px;color:var(--ivory-dim);font-weight:300;font-style:italic;font-family:'Fraunces',serif;line-height:1.65;margin-bottom:26px;}
+  .testi-who{display:flex;align-items:center;gap:12px;}
+  .testi-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold-deep));display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;color:#1a1408;font-weight:600;}
+  .testi-who b{display:block;font-size:14px;font-weight:600;}
+  .testi-who span{font-size:11.5px;color:var(--ivory-dim);}
+
+  /* ---------- FAQ ---------- */
+  .faq-section{padding:130px 0;background:var(--ink);}
+  .faq-list{max-width:800px;margin-top:50px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex;justify-content:space-between;align-items:center;padding:26px 4px;cursor:pointer;
+    font-family:'Fraunces',serif;font-size:19px;color:var(--ivory);
+  }
+  .faq-q .plus{width:20px;height:20px;position:relative;flex-shrink:0;margin-left:20px;}
+  .faq-q .plus::before,.faq-q .plus::after{content:'';position:absolute;background:var(--gold);top:50%;left:50%;transform:translate(-50%,-50%);}
+  .faq-q .plus::before{width:14px;height:1px;}
+  .faq-q .plus::after{width:1px;height:14px;transition:transform .4s var(--ease);}
+  .faq-item.open .faq-q .plus::after{transform:translate(-50%,-50%) rotate(90deg) scale(0);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);}
+  .faq-a p{padding:0 4px 28px;color:var(--ivory-dim);font-weight:300;max-width:640px;font-size:14.5px;}
+
+  /* ---------- footer ---------- */
+  footer{background:#08100c;border-top:1px solid var(--line);padding:90px 0 30px;}
+  .footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;margin-bottom:70px;}
+  @media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.footer-top{grid-template-columns:1fr;}}
+  .footer-brand .logo{margin-bottom:18px;}
+  .footer-brand p{color:var(--ivory-dim);font-weight:300;font-size:14px;max-width:280px;margin-bottom:22px;}
+  .social-row{display:flex;gap:12px;}
+  .social-row a{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all .4s var(--ease);}
+  .social-row a:hover{border-color:var(--gold);background:rgba(201,163,90,0.1);}
+  .social-row svg{width:15px;height:15px;color:var(--gold-light);}
+  .footer-col h5{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-light);margin-bottom:22px;font-weight:600;}
+  .footer-col a,.footer-col p{display:block;color:var(--ivory-dim);font-size:14px;margin-bottom:13px;font-weight:300;transition:color .3s;}
+  .footer-col a:hover{color:var(--gold-light);}
+  .footer-bottom{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;}
+  .footer-bottom p{font-size:12px;color:rgba(247,242,230,0.4);}
+
+  /* whatsapp floating */
+  .wa-float{
+    position:fixed;bottom:26px;right:26px;z-index:120;width:58px;height:58px;border-radius:50%;
+    background:#25D366;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 30px -6px rgba(37,211,102,0.6);animation:pulseWa 2.6s ease-in-out infinite;
+  }
+  .wa-float svg{width:28px;height:28px;color:#08210f;}
+  @keyframes pulseWa{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important;transition-duration:.001s !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="concept-badge">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>
+  Concept Preview — Not an Official Website
+</div>
+
+<header id="siteHeader">
+  <div class="container nav-row">
+    <a href="#top" class="logo"><b>Glorious Marriage Garden</b><span>Est. Rituals · Grand Celebrations</span></a>
+    <nav class="nav-links">
+      <a href="#gallery">Gallery</a>
+      <a href="#packages">Packages</a>
+      <a href="#venues">Venues</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#testimonials">Stories</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#enquiry" class="btn btn-ghost btn-sm">Enquire</a>
+      <a href="#enquiry" class="btn btn-gold btn-sm">Book a Visit</a>
+    </div>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#gallery">Gallery</a>
+  <a href="#packages">Packages</a>
+  <a href="#venues">Venues</a>
+  <a href="#amenities">Amenities</a>
+  <a href="#testimonials">Stories</a>
+  <a href="#faq">FAQ</a>
+  <a href="#enquiry" class="btn btn-gold" style="margin-top:10px;">Book a Visit</a>
+</div>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-lights" id="heroLights"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-content">
+    <svg class="hero-arch" viewBox="0 0 560 220" fill="none">
+      <path d="M20 220 V110 C20 40 110 10 280 10 C450 10 540 40 540 110 V220" stroke="url(#archGrad)" stroke-width="1.4"/>
+      <path d="M60 220 V125 C60 65 140 42 280 42 C420 42 500 65 500 125 V220" stroke="url(#archGrad)" stroke-width="1" opacity="0.5"/>
+      <circle cx="280" cy="10" r="3" fill="#e8cf9c"/>
+      <circle cx="20" cy="110" r="2" fill="#c9a35a"/>
+      <circle cx="540" cy="110" r="2" fill="#c9a35a"/>
+      <defs>
+        <linearGradient id="archGrad" x1="0" y1="0" x2="560" y2="0">
+          <stop offset="0" stop-color="#c9a35a" stop-opacity="0.15"/>
+          <stop offset="0.5" stop-color="#e8cf9c" stop-opacity="0.9"/>
+          <stop offset="1" stop-color="#c9a35a" stop-opacity="0.15"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <h1>Where Every Celebration<br>Becomes <em>Timeless</em></h1>
+    <p>A grand lawn, a royal banquet, a lifetime of memory — Glorious Marriage Garden brings together heritage and modern luxury for the most important day of your story.</p>
+    <div class="hero-ctas">
+      <a href="#enquiry" class="btn btn-gold">Reserve Your Date</a>
+      <a href="#gallery" class="btn btn-ghost">Explore the Venue</a>
+    </div>
+    <div class="hero-meta">
+      <div><b>2</b><span>Grand Lawns</span></div>
+      <div><b>1200+</b><span>Guest Capacity</span></div>
+      <div><b>18</b><span>Years of Legacy</span></div>
+      <div><b>4.9★</b><span>Couple Rating</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="gallery-head">
+      <div class="reveal">
+        <div class="eyebrow"><span class="diya"></span>The Gallery</div>
+        <h2 class="section-title">Moments captured<br><em>in gold light</em></h2>
+      </div>
+      <p class="section-sub reveal">Every corner of Glorious Marriage Garden is composed like a frame — lawns lit at dusk, halls dressed in marigold and brass, and a mandap built for vows that last.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item wide reveal-scale">
+        <div class="g-card">
+          <div class="ph"><div class="ph-tag">Evening</div><div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2v4M12 18v4M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/><circle cx="12" cy="12" r="5"/></svg></div><div class="ph-label">The Grand Lawn — Dusk</div></div>
+          <div class="g-shine"></div>
+        </div>
+      </div>
+      <div class="g-item tall reveal-scale">
+        <div class="g-card">
+          <div class="ph"><div class="ph-tag">Mandap</div><div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 21V10C4 6 8 4 12 4C16 4 20 6 20 10V21"/><path d="M2 21h20"/></svg></div><div class="ph-label">The Royal Mandap</div></div>
+          <div class="g-shine"></div>
+        </div>
+      </div>
+      <div class="g-item small reveal-scale">
+        <div class="g-card">
+          <div class="ph"><div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><div class="ph-label">Banquet Hall</div></div>
+          <div class="g-shine"></div>
+        </div>
+      </div>
+      <div class="g-item small reveal-scale">
+        <div class="g-card">
+          <div class="ph"><div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><div class="ph-label">Bridal Suite</div></div>
+          <div class="g-shine"></div>
+        </div>
+      </div>
+      <div class="g-item reveal-scale">
+        <div class="g-card">
+          <div class="ph"><div class="ph-tag">Night</div><div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg></div><div class="ph-label">Illuminated Pathway</div></div>
+          <div class="g-shine"></div>
+        </div>
+      </div>
+      <div class="g-item reveal-scale">
+        <div class="g-card">
+          <div class="ph"><div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg></div><div class="ph-label">Floral Stage</div></div>
+          <div class="g-shine"></div>
+        </div>
+      </div>
+      <div class="g-item wide reveal-scale">
+        <div class="g-card">
+          <div class="ph"><div class="ph-tag">Reception</div><div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M4 19h16M6 19V9l6-5 6 5v10"/></svg></div><div class="ph-label">The Reception Court</div></div>
+          <div class="g-shine"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages-section" id="packages">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="eyebrow" style="justify-content:center;"><span class="diya"></span>Wedding Packages</div>
+      <h2 class="section-title">Curated for every<br><em>kind of grand</em></h2>
+    </div>
+    <div class="pkg-grid">
+      <div class="pkg-card reveal">
+        <div class="pkg-name">Vivah</div>
+        <div class="pkg-title">Essential</div>
+        <div class="pkg-price">Starting <b>₹4,50,000</b></div>
+        <ul class="pkg-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Outdoor lawn for up to 400 guests</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Classic floral mandap decor</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Standard catering menu (veg)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Sound system & basic lighting</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Dedicated event coordinator</li>
+        </ul>
+        <a href="#enquiry" class="btn btn-ghost">Enquire Now</a>
+      </div>
+      <div class="pkg-card featured reveal">
+        <div class="pkg-badge">Most Chosen</div>
+        <div class="pkg-name">Shubh Vivah</div>
+        <div class="pkg-title">Signature</div>
+        <div class="pkg-price">Starting <b>₹8,75,000</b></div>
+        <ul class="pkg-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Indoor AC hall + outdoor lawn</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Designer mandap & stage decor</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Multi-cuisine catering (veg + non-veg)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Premium sound, lighting & DJ</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Private bridal & groom suites</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Valet parking for guests</li>
+        </ul>
+        <a href="#enquiry" class="btn btn-gold">Enquire Now</a>
+      </div>
+      <div class="pkg-card reveal">
+        <div class="pkg-name">Rajwada</div>
+        <div class="pkg-title">Royal</div>
+        <div class="pkg-price">Starting <b>₹15,00,000</b></div>
+        <ul class="pkg-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Full venue buyout, 1200+ guests</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Couture mandap & bespoke theming</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Chef's table & live culinary counters</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Cinematic lighting & pyrotechnics</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Personal wedding concierge team</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Luxury guest hospitality suite</li>
+        </ul>
+        <a href="#enquiry" class="btn btn-ghost">Enquire Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDOOR/OUTDOOR SHOWCASE -->
+<section class="showcase-section" id="venues">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow"><span class="diya"></span>The Venue</div>
+      <h2 class="section-title">Two settings.<br><em>One standard of grand.</em></h2>
+      <div class="toggle-row">
+        <div class="toggle-btn active" data-target="outdoor">Outdoor Lawn</div>
+        <div class="toggle-btn" data-target="indoor">Indoor Hall</div>
+      </div>
+    </div>
+
+    <div class="sc-pane active" id="outdoor">
+      <div class="showcase-visual reveal-scale">
+        <div class="ph"><div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M2 22h20M12 2v20M4 8l8-6 8 6"/></svg></div><div class="ph-label">Garden Lawn — Under Open Sky</div></div>
+        <div class="showcase-float"><b>1200</b><span>Guests, open-air</span></div>
+      </div>
+      <div class="showcase-text reveal">
+        <h3>The Grand Lawn</h3>
+        <p>An open-air garden framed by heritage archways and fairy-lit canopies — built for baraat processions, sangeet nights, and vows under the stars.</p>
+        <div class="showcase-feats">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Landscaped garden</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Open-sky mandap</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Fountain courtyard</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Fairy-lit pathways</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sc-pane" id="indoor">
+      <div class="showcase-visual reveal-scale">
+        <div class="ph"><div class="ph-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg></div><div class="ph-label">Banquet Hall — Fully Air-Conditioned</div></div>
+        <div class="showcase-float"><b>800</b><span>Guests, indoor</span></div>
+      </div>
+      <div class="showcase-text reveal">
+        <h3>The Royal Banquet Hall</h3>
+        <p>A fully air-conditioned hall with crystal chandeliers and a raised stage — engineered for weather-proof, uninterrupted celebration in complete comfort.</p>
+        <div class="showcase-feats">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Fully air-conditioned</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Crystal chandeliers</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Raised royal stage</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Private green rooms</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities-section" id="amenities">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="eyebrow" style="justify-content:center;"><span class="diya"></span>Capacity & Amenities</div>
+      <h2 class="section-title">Everything a grand<br><em>celebration needs</em></h2>
+    </div>
+  </div>
+  <div class="amenities-grid">
+    <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7V5a2 2 0 012-2h6a2 2 0 012 2v2M3 12h18"/></svg><h4>Valet Parking</h4><p>Secure parking for 300+ vehicles with valet service.</p></div>
+    <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg><h4>Bespoke Decoration</h4><p>Theme-led floral, drape and lighting design teams.</p></div>
+    <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><path d="M6 1v3M10 1v3M14 1v3"/></svg><h4>Multi-Cuisine Catering</h4><p>In-house chefs crafting regional and global menus.</p></div>
+    <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><h4>Private Bridal Room</h4><p>A serene luxury suite for the bride and her party.</p></div>
+    <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 21V10C4 6 8 4 12 4C16 4 20 6 20 10V21"/><path d="M2 21h20"/></svg><h4>Grand Stage</h4><p>A raised, richly-lit stage built for royal entries.</p></div>
+    <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg><h4>Premium Sound System</h4><p>Concert-grade audio for ceremony and reception.</p></div>
+    <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg><h4>Fully Air-Conditioned Hall</h4><p>Climate-controlled comfort across the indoor space.</p></div>
+    <div class="amenity reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg><h4>Dedicated Coordinator</h4><p>A single point of contact from planning to send-off.</p></div>
+  </div>
+</section>
+
+<!-- ENQUIRY -->
+<section class="enquiry-section" id="enquiry">
+  <div class="container">
+    <div class="enquiry-panel reveal-scale">
+      <div class="eyebrow" style="justify-content:center;"><span class="diya"></span>Plan Your Celebration</div>
+      <h2>Let's design a wedding<br>worth remembering</h2>
+      <p>Share your date and guest count — our team will respond within a few hours with availability and a tailored quote.</p>
+      <div class="enquiry-ctas">
+        <a href="https://wa.me/910000000000" target="_blank" rel="noopener" class="btn btn-whatsapp">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.2h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0012.04 2zm0 18.06h-.01a8.2 8.2 0 01-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 01-1.26-4.3c0-4.53 3.69-8.22 8.24-8.22 2.2 0 4.27.86 5.82 2.42a8.15 8.15 0 012.42 5.81c0 4.53-3.7 8.14-8.24 8.14z"/></svg>
+          WhatsApp Us
+        </a>
+        <a href="tel:+910000000000" class="btn btn-call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="16" height="16"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.68 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0122 16.92z"/></svg>
+          Call Now
+        </a>
+        <a href="#enquiry" class="btn btn-gold">Book Venue</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section">
+  <div class="container">
+    <div class="map-frame reveal-scale">
+      <iframe src="https://www.google.com/maps?q=India&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-overlay">
+        <b>Glorious Marriage Garden</b>
+        <span>Concept location — replace with your exact venue address and map pin before launch.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section" id="testimonials">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="eyebrow" style="justify-content:center;"><span class="diya"></span>Stories</div>
+      <h2 class="section-title">Loved by the families<br><em>we've celebrated with</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"From the mandap to the last dance, everything felt effortless. Our guests are still talking about the lawn at night."</p>
+        <div class="testi-who"><div class="testi-avatar">R&A</div><div><b>Riya & Aman</b><span>Married March 2026</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The coordinator handled every vendor so gracefully. It genuinely felt like a five-star wedding without the five-star stress."</p>
+        <div class="testi-who"><div class="testi-avatar">K&S</div><div><b>Kavya & Suresh</b><span>Married Jan 2026</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"We chose the Rajwada package and it was worth every rupee. The banquet hall alone made our reception unforgettable."</p>
+        <div class="testi-who"><div class="testi-avatar">N&V</div><div><b>Neha & Vivaan</b><span>Married Dec 2025</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow"><span class="diya"></span>Good to Know</div>
+      <h2 class="section-title">Frequently asked<br><em>questions</em></h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <div class="faq-q"><span>What is the maximum guest capacity?</span><span class="plus"></span></div>
+        <div class="faq-a"><p>Our outdoor lawn accommodates up to 1,200 guests, while the indoor air-conditioned banquet hall comfortably seats 800. Both spaces can be combined for larger celebrations.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Can we bring our own decorator or caterer?</span><span class="plus"></span></div>
+        <div class="faq-a"><p>Yes. While our in-house teams offer curated packages, outside vendors are welcome subject to a venue coordination fee — ask our team for the current vendor policy.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>How far in advance should we book?</span><span class="plus"></span></div>
+        <div class="faq-a"><p>We recommend booking 6–12 months ahead, especially for peak wedding season dates (November–February) and weekend slots.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Is parking available for guests?</span><span class="plus"></span></div>
+        <div class="faq-a"><p>Yes, we offer secure on-site parking for over 300 vehicles with a complimentary valet service for all package tiers.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>Do you offer a site visit before booking?</span><span class="plus"></span></div>
+        <div class="faq-a"><p>Absolutely — we encourage every couple to walk the venue in person. Use the "Book Venue" button above to schedule a visit at your convenience.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><b>Glorious Marriage Garden</b><span>Est. Rituals · Grand Celebrations</span></a>
+        <p>An ultra-premium wedding venue for families who want every ritual, every reception, every detail to feel timeless.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Explore</h5>
+        <a href="#gallery">Gallery</a>
+        <a href="#packages">Packages</a>
+        <a href="#venues">Venues</a>
+        <a href="#amenities">Amenities</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#testimonials">Real Stories</a>
+        <a href="#faq">FAQ</a>
+        <a href="#enquiry">Contact</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <p>Concept Address, Garden District, India</p>
+        <a href="tel:+910000000000">+91 00000 00000</a>
+        <a href="mailto:hello@gloriousmarriagegarden.example">hello@gloriousmarriagegarden.example</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Glorious Marriage Garden. Concept preview — all content illustrative.</p>
+      <p>Designed as an ultra-premium concept mockup.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/910000000000" target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.2h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0012.04 2z"/></svg>
+</a>
+
+<script>
+  // header scroll state
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    burger.classList.remove('open'); mobileMenu.classList.remove('open');
+  }));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal, .reveal-scale').forEach(el => io.observe(el));
+
+  // hero twinkling lights
+  const lightsWrap = document.getElementById('heroLights');
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    lightsWrap.appendChild(s);
+  }
+
+  // indoor/outdoor toggle
+  const toggleBtns = document.querySelectorAll('.toggle-btn');
+  toggleBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      toggleBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.sc-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById(btn.dataset.target).classList.add('active');
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    if (item.classList.contains('open')) { a.style.maxHeight = a.scrollHeight + 'px'; }
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = 0;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
